@@ -64,28 +64,24 @@ to reach out on the OpenStreetMap Slack (osmus.slack.com) under the [#valhalla-m
 
 ### Android
 
-You need the engine plus the model packages; the models define the request and config types your
-code compiles against.
+You only need the engine. It brings in the model packages (`valhalla-models` and `valhalla-models-config`),
+which define the request, response, and config types your code compiles against, and Moshi, so you don't
+declare them yourself. Add `osrm-openapi` only if you use the OSRM branch of `ValhallaResponse`.
 
 Using a `libs.versions.toml` with a `build.gradle.kts`
 
 ```toml
 [versions]
 valhallaMobile = "0.6.1"
-valhallaModels = "0.5.2"
 osrm = "0.0.10"
 
 [libraries]
 valhalla-mobile = { group = "io.github.rallista", name = "valhalla-mobile", version.ref = "valhallaMobile" }
-valhalla-models = { group = "io.github.rallista", name = "valhalla-models", version.ref = "valhallaModels" }
-valhalla-models-config = { group = "io.github.rallista", name = "valhalla-models-config", version.ref = "valhallaModels" }
 osrm-openapi = { group = "com.stadiamaps", name = "osrm-openapi", version.ref = "osrm" }
 ```
 
 ```kts
 implementation(libs.valhalla.mobile)
-implementation(libs.valhalla.models)
-implementation(libs.valhalla.models.config)
 implementation(libs.osrm.openapi) // Only needed for the OSRM branch of ValhallaResponse.
 ```
 
@@ -93,18 +89,14 @@ Using a standard `build.gradle.kts`
 
 ```kts
 implementation("io.github.rallista:valhalla-mobile:0.6.1")
-implementation("io.github.rallista:valhalla-models:0.5.2")
-implementation("io.github.rallista:valhalla-models-config:0.5.2")
-implementation("com.stadiamaps:osrm-openapi:0.0.10")
+implementation("com.stadiamaps:osrm-openapi:0.0.10") // Only needed for the OSRM branch of ValhallaResponse.
 ```
 
 Using a standard `build.gradle`
 
 ```
 implementation 'io.github.rallista:valhalla-mobile:0.6.1'
-implementation 'io.github.rallista:valhalla-models:0.5.2'
-implementation 'io.github.rallista:valhalla-models-config:0.5.2'
-implementation 'com.stadiamaps:osrm-openapi:0.0.10'
+implementation 'com.stadiamaps:osrm-openapi:0.0.10' // Only needed for the OSRM branch of ValhallaResponse.
 ```
 
 ### iOS
